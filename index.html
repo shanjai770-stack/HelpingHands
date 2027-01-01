@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Basic Page Information -->
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="HelpingHands - Volunteer Drive Sign-up Portal">
+
+    <title>HelpingHands - Volunteer Portal</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/drives.js" defer></script>
+    <script src="js/volunteer.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+
+        <div class="logo">
+            <h1>HelpingHands</h1>
+        </div>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a href="#home">Home</a>
+
+            <a href="#drives">Drives</a>
+
+            <a href="#signup">Sign Up</a>
+
+            <a href="#service">My Service</a>
+
+            <a href="#about">About</a>
+
+        </nav>
+
+        <button type="button" id="theme-toggle">
+            Dark mode
+        </button>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main>
+
+
+        <!-- ================= HOME SECTION ================= -->
+
+        <section id="home" class="home-section">
+
+            <div class="home-content">
+
+                <h2>Make a Difference Together</h2>
+
+                <p>
+                    Join our volunteer community and
+                    contribute your time and skills
+                    to meaningful causes.
+                </p>
+
+                <h3>Our Causes</h3>
+
+                <div id="causes">
+
+                    <!-- Cause information -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DRIVES SECTION ================= -->
+
+        <section id="drives" class="drives-section">
+
+            <h2>Explore Volunteer Drives</h2>
+
+            <p>
+                Find volunteer opportunities that
+                match your interests and skills.
+            </p>
+
+
+            <!-- Cause Filters -->
+
+            <div class="cause-filters">
+
+                <h3>Filter by Cause</h3>
+
+                <div id="cause-chips">
+
+                    <!-- Cause filter buttons will appear here -->
+
+                </div>
+
+            </div>
+
+
+            <!-- Other Filters -->
+
+            <div class="drive-filters">
+
+                <div class="filter-group">
+
+                    <label for="location-filter">
+                        Location
+                    </label>
+
+                    <select id="location-filter">
+
+                        <option value="">All Locations</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="skill-filter">
+                        Required Skill
+                    </label>
+
+                    <select id="skill-filter">
+
+                        <option value="">All Skills</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="date-from">
+                        Date From
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date-from">
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="date-to">
+                        Date To
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date-to">
+
+                </div>
+
+            </div>
+
+
+            <!-- Drive Loading Message -->
+
+            <div id="drive-loading" hidden>
+
+                Loading drives...
+
+            </div>
+
+
+            <!-- Drive Cards -->
+
+            <div id="drive-grid">
+
+                <!-- Drive cards will be displayed here -->
+
+            </div>
+
+
+            <!-- No Results Message -->
+
+            <p id="no-results" hidden>
+
+                No volunteer drives found.
+
+            </p>
+
+
+            <!-- Drive Details -->
+
+            <div id="drive-details">
+
+                <!-- Selected drive details will appear here -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SIGN UP SECTION ================= -->
+
+        <section id="signup" class="signup-section">
+
+            <h2>Volunteer Registration</h2>
+
+            <p>
+                Complete the form to register
+                for your selected volunteer shift.
+            </p>
+
+
+            <!-- Selected Shift Summary -->
+
+            <div id="selected-shift-summary">
+
+                <h3>Selected Shift Summary</h3>
+
+                <p id="selected-drive">
+                    No drive selected.
+                </p>
+
+                <p id="selected-shift">
+                    No shift selected.
+                </p>
+
+            </div>
+
+
+            <!-- Registration Form -->
+
+            <form id="signup-form">
+
+                <!-- Name -->
+
+                <div class="form-group">
+
+                    <label for="volunteer-name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="volunteer-name"
+                        name="name"
+                        required>
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="form-group">
+
+                    <label for="volunteer-email">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="volunteer-email"
+                        name="email"
+                        required>
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="form-group">
+
+                    <label for="volunteer-phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="volunteer-phone"
+                        name="phone"
+                        required>
+
+                </div>
+
+
+                <!-- Date of Birth -->
+
+                <div class="form-group">
+
+                    <label for="volunteer-dob">
+                        Date of Birth
+                    </label>
+
+                    <input
+                        type="date"
+                        id="volunteer-dob"
+                        name="dob"
+                        required>
+
+                </div>
+
+
+                <!-- College / Organisation -->
+
+                <div class="form-group">
+
+                    <label for="organisation">
+                        College / Organisation
+                    </label>
+
+                    <input
+                        type="text"
+                        id="organisation"
+                        name="organisation"
+                        required>
+
+                </div>
+
+
+                <!-- Skills -->
+
+                <div class="form-group">
+
+                    <p>Select Your Skills</p>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="skills"
+                            value="Teaching">
+
+                        Teaching
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="skills"
+                            value="Communication">
+
+                        Communication
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="skills"
+                            value="Technical">
+
+                        Technical
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="skills"
+                            value="Management">
+
+                        Management
+                    </label>
+
+                </div>
+
+
+                <!-- T-shirt Size -->
+
+                <div class="form-group">
+
+                    <label for="tshirt-size">
+                        T-shirt Size
+                    </label>
+
+                    <select
+                        id="tshirt-size"
+                        name="tshirtSize"
+                        required>
+
+                        <option value="">
+                            Select Size
+                        </option>
+
+                        <option value="S">Small</option>
+
+                        <option value="M">Medium</option>
+
+                        <option value="L">Large</option>
+
+                        <option value="XL">Extra Large</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Emergency Contact -->
+
+                <div class="form-group">
+
+                    <label for="emergency-phone">
+                        Emergency Contact Phone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="emergency-phone"
+                        name="emergencyPhone"
+                        required>
+
+                </div>
+
+
+                <!-- Submit Button -->
+
+                <button
+                    type="submit"
+                    id="signup-button">
+
+                    Sign Up
+
+                </button>
+
+            </form>
+
+
+            <!-- Registration Result -->
+
+            <div id="signup-result" aria-live="polite">
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MY SERVICE SECTION ================= -->
+
+        <section id="service" class="service-section">
+
+            <h2>My Service</h2>
+
+            <p>
+                View your volunteer registrations
+                and record your service hours.
+            </p>
+
+
+            <!-- Email Lookup -->
+
+            <form id="lookup-form">
+
+                <div class="form-group">
+
+                    <label for="lookup-email">
+                        Enter Your E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="lookup-email"
+                        required>
+
+                </div>
+
+                <button type="submit">
+                    Find My Sign-ups
+                </button>
+
+            </form>
+
+
+            <!-- Sign-ups Table -->
+
+            <div class="table-container">
+
+                <table id="signup-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Sign-up ID</th>
+
+                            <th>Drive</th>
+
+                            <th>Date</th>
+
+                            <th>Shift</th>
+
+                            <th>Status</th>
+
+                            <th>Hours Logged</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="signup-table-body">
+
+                        <!-- Registration records appear here -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Hour Logging -->
+
+            <div id="hours-section">
+
+                <h3>Log Service Hours</h3>
+
+                <div id="hours-form-container">
+
+                    <!-- Hour logging controls appear here -->
+
+                </div>
+
+            </div>
+
+
+            <!-- Total Service Hours -->
+
+            <div id="total-hours">
+
+                <h3>Total Service Hours: 0</h3>
+
+            </div>
+
+
+            <!-- Certificate -->
+
+            <div id="certificate-section">
+
+                <h3>Participation Certificate</h3>
+
+                <p>
+                    View and print your volunteer
+                    participation certificate.
+                </p>
+
+                <button
+                    type="button"
+                    id="certificate-button">
+
+                    View Certificate
+
+                </button>
+
+            </div>
+
+
+            <!-- Certificate View -->
+
+            <div id="certificate-view">
+
+                <!-- Certificate information appears here -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT SECTION ================= -->
+
+        <section id="about" class="about-section">
+
+            <h2>About HelpingHands</h2>
+
+            <p>
+                HelpingHands connects volunteers with
+                community service opportunities and
+                encourages people to make a positive
+                difference.
+            </p>
+
+
+            <!-- Safety Guidelines -->
+
+            <div class="safety-guidelines">
+
+                <h3>Volunteer Safety Guidelines</h3>
+
+                <ul>
+
+                    <li>
+                        Follow the instructions of
+                        the volunteer coordinator.
+                    </li>
+
+                    <li>
+                        Wear appropriate clothing
+                        during volunteer activities.
+                    </li>
+
+                    <li>
+                        Follow all safety instructions.
+                    </li>
+
+                    <li>
+                        Keep emergency contact
+                        information available.
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Past Drive Video -->
+
+            <div class="past-drive-video">
+
+                <h3>Our Past Volunteer Drives</h3>
+
+                <iframe
+                    src="PASTE_VIDEO_EMBED_URL_HERE"
+                    title="Past Volunteer Drive Video"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <p>
+            &copy; 2026 HelpingHands.
+            All rights reserved.
+        </p>
+
+
+        <!-- Simulate Server Error -->
+
+        <div class="error-simulation">
+
+            <label for="simulate-error">
+
+                <input
+                    type="checkbox"
+                    id="simulate-error">
+
+                Simulate server error
+
+            </label>
+
+        </div>
+
+
+        <!-- Back to Top -->
+
+        <a href="#home">
+            Back to Top
+        </a>
+
+    </footer>
+
+
+    <!-- ================= TOAST MESSAGE ================= -->
+
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite">
+
+    </div>
+
+
+</body>
+
+</html>
