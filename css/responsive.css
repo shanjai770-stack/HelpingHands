@@ -1,0 +1,95 @@
+
+/* =================================
+   Responsive Design
+================================= */
+
+
+/* Tablet */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    section {
+        padding: 40px 4%;
+    }
+
+    #drive-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Desktop */
+
+@media (min-width: 901px) {
+
+    #drive-grid {
+        grid-template-columns:
+            repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+}
+
+
+/* Responsive Images */
+
+img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+/* Responsive Video */
+
+iframe {
+    max-width: 100%;
+}
+
+
+/* Certificate */
+
+.certificate-content {
+    background: var(--surface);
+    color: var(--text);
+    border: 3px solid var(--primary);
+    border-radius: 12px;
+    padding: 35px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.certificate-content h1 {
+    color: var(--primary);
+    margin: 20px 0;
+}
+
+.certificate-content ul {
+    display: inline-block;
+    text-align: left;
+    margin: 15px auto;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #certificate-view,
+    #certificate-view * {
+        visibility: visible;
+    }
+
+    #certificate-view {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+    }
+
+    #print-certificate {
+        display: none;
+    }
+}
+
+
